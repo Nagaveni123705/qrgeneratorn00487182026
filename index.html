@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7fb">
+    <meta name="description" content="Create and download a QR code for any web address.">
+    <title>QR Studio — QR Code Generator</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="vendor/qrcode-generator.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="site-header">
+        <a class="brand" href="#" aria-label="QR Studio home">
+          <span class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none">
+              <path d="M4 4h10v10H4zM18 4h10v10H18zM4 18h10v10H4z" stroke="currentColor" stroke-width="2.5"/>
+              <path d="M20 20h3v3h-3zM25 25h3v3h-3zM25 18h3M18 25h3" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span>qr<span class="brand-accent">studio</span></span>
+        </a>
+        <span class="header-note"><span class="status-dot"></span> Free, fast &amp; private</span>
+      </header>
+
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">YOUR LINK, ONE SCAN AWAY</p>
+        <h1 id="page-title">Make it <span>scannable.</span></h1>
+        <p class="intro-copy">Turn any web address into a QR code. Create it in seconds, then download and share it anywhere.</p>
+      </section>
+
+      <section class="generator-card" aria-label="QR code generator">
+        <form id="generator-form" class="form-panel" novalidate>
+          <div class="section-heading">
+            <span class="step-number">01</span>
+            <div>
+              <h2>Enter your URL</h2>
+              <p>Paste a link to get started</p>
+            </div>
+          </div>
+
+          <label for="url-input">Website URL</label>
+          <div class="input-wrap">
+            <svg class="input-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M10 13.5a4.5 4.5 0 0 0 6.36 0l3-3A4.5 4.5 0 0 0 13 4.14l-1.72 1.72M14 10.5a4.5 4.5 0 0 0-6.36 0l-3 3A4.5 4.5 0 0 0 11 19.86l1.72-1.72" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+            <input id="url-input" name="url" type="url" placeholder="https://example.com" autocomplete="url" spellcheck="false" aria-describedby="url-hint status-message">
+          </div>
+          <p id="url-hint" class="field-hint">Tip: if you leave off https://, we'll add it for you.</p>
+
+          <button class="button button-primary generate-button" type="submit">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM15 14h2v2h-2zM18 18h2v2h-2zM18 14h2M14 18h2" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            </svg>
+            Generate QR code
+            <span aria-hidden="true">→</span>
+          </button>
+
+          <div class="form-footer">
+            <span class="privacy-icon" aria-hidden="true">♧</span>
+            Your URL stays in your browser
+          </div>
+        </form>
+
+        <div class="preview-panel">
+          <div class="section-heading">
+            <span class="step-number">02</span>
+            <div>
+              <h2>Your QR code</h2>
+              <p id="preview-subtitle">Your preview will appear here</p>
+            </div>
+          </div>
+
+          <div class="qr-stage" id="qr-stage" aria-live="polite">
+            <div class="qr-placeholder" id="qr-placeholder">
+              <div class="placeholder-grid" aria-hidden="true">
+                <span></span><span></span><span></span><i></i><b></b>
+                <span></span><span></span><span></span><i></i><b></b>
+                <span></span><span></span><span></span><i></i><b></b>
+                <i></i><b></b><i></i><span></span><span></span>
+                <b></b><i></i><span></span><b></b><i></i>
+              </div>
+              <p>Your QR code<br>will show up here</p>
+            </div>
+            <img id="qr-image" class="qr-image" alt="Generated QR code" hidden>
+          </div>
+
+          <p id="status-message" class="status-message" role="status" aria-live="polite"></p>
+
+          <div class="download-actions">
+            <button id="download-png" class="button button-download" type="button" disabled>
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v3h14v-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Download PNG
+            </button>
+            <button id="download-svg" class="button button-download" type="button" disabled>
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v3h14v-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Download SVG
+            </button>
+          </div>
+
+          <div class="utility-actions">
+            <button id="copy-url" class="text-button" type="button" disabled>
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="8" y="8" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.7"/>
+                <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" stroke="currentColor" stroke-width="1.7"/>
+              </svg>
+              Copy URL
+            </button>
+            <span class="action-divider" aria-hidden="true"></span>
+            <button id="clear-button" class="text-button" type="button">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4 7h16M10 11v6m4-6v6M6 7l1 13h10l1-13M9 7V4h6v3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Clear
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <footer class="page-footer">
+        <span>Simple tools for a more connected world.</span>
+        <span>Made for sharing <span aria-hidden="true">✳</span></span>
+      </footer>
+    </main>
+  </body>
+</html>
